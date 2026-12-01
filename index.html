@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LUMA · Skin, Laser &amp; Spa | Querétaro</title>
+  <meta name="description" content="LUMA Skin and Laser en Querétaro. Tu piel, nuestra prioridad. Depilación láser avanzada, rituales de skin care dermo-botánico, paquetes de apertura y financiamiento directo sin tarjeta de crédito." />
+
+  <!-- Google Fonts: Marcellus & Tenor Sans (Innovative Bespoke Spa Display) + Cormorant Garamond + Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Marcellus&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Tenor+Sans&display=swap" rel="stylesheet" />
+
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="assets/css/styles.css" />
+  <link rel="icon" type="image/png" href="assets/img/luma-emblem-emerald.png" />
+</head>
+<body>
+
+  <!-- ========================================================================
+       ANIMATED SPA BACKGROUND ENGINE (CANVAS + SWAYING BOTANICAL PALM SHADOWS)
+       ======================================================================== -->
+  <canvas id="spa-canvas" aria-hidden="true"></canvas>
+
+  <div class="spa-botanical-shadows" aria-hidden="true">
+    <!-- Top-Left Swaying Palm Leaf Shadow -->
+    <svg class="palm-shadow palm-shadow--top-left" viewBox="0 0 500 500" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M-20 -20 C120 80, 260 220, 440 450" stroke="#133826" stroke-width="8" stroke-linecap="round"/>
+      <path d="M40 30 C160 15, 290 40, 410 95 C280 85, 160 75, 40 30 Z" fill="#133826"/>
+      <path d="M85 80 C220 60, 350 95, 460 165 C320 140, 195 125, 85 80 Z" fill="#133826"/>
+      <path d="M135 135 C270 120, 390 160, 485 235 C355 205, 235 180, 135 135 Z" fill="#133826"/>
+      <path d="M185 195 C305 185, 415 225, 490 300 C375 265, 275 240, 185 195 Z" fill="#133826"/>
+      <path d="M30 45 C15 165, 45 295, 105 415 C90 285, 75 165, 30 45 Z" fill="#133826"/>
+      <path d="M85 95 C65 225, 100 350, 170 460 C145 325, 130 205, 85 95 Z" fill="#133826"/>
+      <path d="M140 150 C125 275, 165 390, 240 485 C210 360, 185 245, 140 150 Z" fill="#133826"/>
+    </svg>
+
+    <!-- Bottom-Right Swaying Palm Leaf Shadow -->
+    <svg class="palm-shadow palm-shadow--bottom-right" viewBox="0 0 500 500" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M-20 -20 C120 80, 260 220, 440 450" stroke="#133826" stroke-width="8" stroke-linecap="round"/>
+      <path d="M40 30 C160 15, 290 40, 410 95 C280 85, 160 75, 40 30 Z" fill="#133826"/>
+      <path d="M85 80 C220 60, 350 95, 460 165 C320 140, 195 125, 85 80 Z" fill="#133826"/>
+      <path d="M135 135 C270 120, 390 160, 485 235 C355 205, 235 180, 135 135 Z" fill="#133826"/>
+      <path d="M30 45 C15 165, 45 295, 105 415 C90 285, 75 165, 30 45 Z" fill="#133826"/>
+      <path d="M85 95 C65 225, 100 350, 170 460 C145 325, 130 205, 85 95 Z" fill="#133826"/>
+    </svg>
+  </div>
+
+  <div class="site-wrapper">
+
+    <!-- ======================================================================
+         STICKY HEADER / BARRA DE TÍTULOS PRINCIPAL
+         Logo a la izquierda, Barra de Títulos espaciada al centro y CTA a la derecha
+         ====================================================================== -->
+    <header class="header" id="main-header">
+      <div class="header__container">
+        <!-- Logo posicionado limpiamente a la izquierda -->
+        <a href="#inicio" class="brand-logo" aria-label="LUMA Skin and Laser Inicio">
+          <img src="assets/img/luma-emblem-emerald.png" alt="Emblema LUMA" class="brand-logo__emblem" />
+          <div class="brand-logo__text">
+            <span class="brand-logo__title">LUMA</span>
+            <span class="brand-logo__subtitle">SKIN AND LASER</span>
+          </div>
+        </a>
+
+        <!-- Barra de Títulos Centralizada y Espaciada -->
+        <nav class="nav" id="nav-menu" aria-label="Navegación Principal">
+          <a href="#inicio" class="nav__link">Inicio</a>
+          <a href="#soluciones" class="nav__link">Tu Piel</a>
+          <a href="#paquetes" class="nav__link">Paquetes</a>
+          <a href="#rituales-spa" class="nav__link">Spa &amp; Skin Care</a>
+          <a href="#financiamiento" class="nav__link">Financiamiento</a>
+          <a href="#galeria" class="nav__link">Catálogo</a>
+        </nav>
+
+        <!-- Botón Agendar Cita Llamativo y Menú Móvil -->
+        <div class="header__actions">
+          <a href="#agendar" class="btn btn--cta-glow">
+            <span class="btn__sparkle">✦</span>
+            <span>Agendar Cita</span>
+          </a>
+
+          <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Abrir menú de navegación">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- ======================================================================
+         HERO SECTION (CENTERED HARMONY & BESPOKE SPA TYPOGRAPHY)
+         ====================================================================== -->
+    <section class="hero" id="inicio">
+      <div class="container hero__grid">
+        <div class="hero__content">
+          <div class="hero__eyebrow">
+            <span class="hero__eyebrow-dot"></span>
+            <span>Clínica de Skin Care, Láser &amp; Spa · Querétaro</span>
+          </div>
+
+          <h1 class="hero__title">
+            Tecnología para tu piel.<br />
+            <em>Cuidado sensorial para ti.</em>
+          </h1>
+
+          <div class="spa-ornament" aria-hidden="true">
+            <span class="spa-ornament__line"></span>
+            <span class="spa-ornament__symbol">✦</span>
+            <span class="spa-ornament__line"></span>
+          </div>
+
+          <p class="hero__subtitle">
+            En <strong>LUMA Skin &amp; Laser</strong> fusionamos innovación dermo-láser de alta precisión con la serenidad de un spa botánico. Despídete de la irritación y descubre una piel luminosa, uniforme y suave todos los días.
+          </p>
+
+          <div class="hero__pillars-inline">
+            <span class="hero__pillar-tag">✦ Más Confianza</span>
+            <span class="hero__pillar-tag">✦ Más Libertad</span>
+            <span class="hero__pillar-tag">✦ Más Suavidad</span>
+            <span class="hero__pillar-tag">✦ Tu Piel, Nuestra Prioridad</span>
+          </div>
+
+          <div class="hero__cta-group">
+            <a href="#agendar" class="btn btn--cta-glow btn--lg">
+              <span class="btn__sparkle">✦</span>
+              <span>Agendar Cita Ahora</span>
+            </a>
+            <a href="#paquetes" class="btn btn--secondary btn--lg">
+              Explorar Paquetes y Promos
+            </a>
+          </div>
+
+          <div class="hero__metrics">
+            <div class="hero__metric-box">
+              <div class="hero__metric-val">10 a 12</div>
+              <div class="hero__metric-label">Sesiones por paquete con sesiones de regalo incluidas</div>
+            </div>
+            <div class="hero__metric-box">
+              <div class="hero__metric-val">Hasta 60%</div>
+              <div class="hero__metric-label">De descuento en promociones especiales y apertura</div>
+            </div>
+            <div class="hero__metric-box">
+              <div class="hero__metric-val">0% Buró</div>
+              <div class="hero__metric-label">Financiamiento directo con nosotros, sin tarjeta</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Visual Composition with Authentic LUMA Photography & Floating Glass Cards -->
+        <div class="hero__visual">
+          <div class="floating-card floating-card--top-left">
+            <div class="floating-card__icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              </svg>
+            </div>
+            <div>
+              <div class="floating-card__title">Adiós Foliculitis</div>
+              <div class="floating-card__sub">Piel suave, uniforme y sin irritación</div>
+            </div>
+          </div>
+
+          <div class="hero__arch-frame">
+            <div class="hero__arch-inner">
+              <img
+                id="hero-carousel-img"
+                src="assets/img/brand-queretaro-spa.jpg"
+                alt="LUMA Skin and Laser Querétaro"
+                class="hero__arch-img"
+              />
+              <div class="hero__slide-controls" aria-label="Selector de imagen principal">
+                <button type="button" class="hero__slide-dot active" aria-label="Imagen 1"></button>
+                <button type="button" class="hero__slide-dot" aria-label="Imagen 2"></button>
+                <button type="button" class="hero__slide-dot" aria-label="Imagen 3"></button>
+                <button type="button" class="hero__slide-dot" aria-label="Imagen 4"></button>
+              </div>
+            </div>
+          </div>
+
+          <div class="floating-card floating-card--bottom-right">
+            <div class="floating-card__icon floating-card__icon--rose">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="2" y="5" width="20" height="14" rx="2"/>
+                <line x1="2" y1="10" x2="22" y2="10"/>
+              </svg>
+            </div>
+            <div>
+              <div class="floating-card__title">Financiamiento Directo</div>
+              <div class="floating-card__sub">Sin intermediarios · TDC y Débito</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION: ¿CANSADA DE ESTO? -> TU SOLUCIÓN LUMA (DERMO-SKINCARE VALUE)
+         ====================================================================== -->
+    <section class="section section--alt" id="soluciones">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-header__eyebrow">✦ Dermo-Transformación Real</div>
+          <h2 class="section-header__title">¿Cansada de la irritación? Conoce tu solución en <em>LUMA</em></h2>
+          <div class="spa-ornament" aria-hidden="true">
+            <span class="spa-ornament__line"></span>
+            <span class="spa-ornament__symbol">✦</span>
+            <span class="spa-ornament__line"></span>
+          </div>
+          <p class="section-header__desc">
+            Más que eliminar el vello, nuestro láser diodo con enfriamiento epidérmico actúa como un verdadero tratamiento de <strong>Skin Care clínico</strong> que regenera la textura, el tono y la salud de tus poros.
+          </p>
+        </div>
+
+        <div class="solutions-layout">
+          <!-- Left: 5 Interactive Problem -> Solution Cards -->
+          <div class="problem-solution-list">
+            <!-- 1. Foliculitis -->
+            <div class="ps-card active">
+              <div class="ps-card__row">
+                <div class="ps-problem">
+                  <div class="ps-problem__dot">01</div>
+                  <div>
+                    <div class="ps-problem__title">Foliculitis y granitos</div>
+                    <div class="ps-problem__sub">Inflamación constante del folículo</div>
+                  </div>
+                </div>
+                <div class="ps-arrow">→</div>
+                <div class="ps-solution">
+                  <div class="ps-solution__icon">✨</div>
+                  <div>
+                    <div class="ps-solution__title">Sin foliculitis ni granos</div>
+                    <div class="ps-problem__sub">Poros limpios y desinflamados</div>
+                  </div>
+                </div>
+              </div>
+              <div class="ps-card__detail">
+                <strong>¿Cómo lo logra LUMA?</strong> El haz de luz láser cauteriza selectivamente la matriz folicular sin dañar el tejido circundante, erradicando la bacteria y la fricción que provocan brotes e infección tras el rasurado.
+              </div>
+            </div>
+
+            <!-- 2. Pigmentación -->
+            <div class="ps-card">
+              <div class="ps-card__row">
+                <div class="ps-problem">
+                  <div class="ps-problem__dot">02</div>
+                  <div>
+                    <div class="ps-problem__title">Pigmentación y manchas oscuras</div>
+                    <div class="ps-problem__sub">Sombras en axilas, bikini o bozo</div>
+                  </div>
+                </div>
+                <div class="ps-arrow">→</div>
+                <div class="ps-solution">
+                  <div class="ps-solution__icon">🌿</div>
+                  <div>
+                    <div class="ps-solution__title">Tono de piel más uniforme</div>
+                    <div class="ps-problem__sub">Recupera tu luminosidad natural</div>
+                  </div>
+                </div>
+              </div>
+              <div class="ps-card__detail">
+                <strong>¿Cómo lo logra LUMA?</strong> Al suspender la agresión mecánica del rastrillo y la cera caliente, la melanina inflamatoria disminuye sesión tras sesión, aclarando visiblemente las zonas tratadas.
+              </div>
+            </div>
+
+            <!-- 3. Vellos enterrados -->
+            <div class="ps-card">
+              <div class="ps-card__row">
+                <div class="ps-problem">
+                  <div class="ps-problem__dot">03</div>
+                  <div>
+                    <div class="ps-problem__title">Vellos enterrados</div>
+                    <div class="ps-problem__sub">Enquistamiento doloroso bajo la piel</div>
+                  </div>
+                </div>
+                <div class="ps-arrow">→</div>
+                <div class="ps-solution">
+                  <div class="ps-solution__icon">💎</div>
+                  <div>
+                    <div class="ps-solution__title">Adiós a los vellos enterrados</div>
+                    <div class="ps-problem__sub">Debilitamiento desde la raíz</div>
+                  </div>
+                </div>
+              </div>
+              <div class="ps-card__detail">
+                <strong>¿Cómo lo logra LUMA?</strong> Desde las primeras sesiones el vello pierde grosor y fuerza hasta desaparecer, impidiendo que vuelva a curvarse o enquistarse dentro de la epidermis.
+              </div>
+            </div>
+
+            <!-- 4. Irritación después de rasurarte -->
+            <div class="ps-card">
+              <div class="ps-card__row">
+                <div class="ps-problem">
+                  <div class="ps-problem__dot">04</div>
+                  <div>
+                    <div class="ps-problem__title">Irritación después de rasurarte</div>
+                    <div class="ps-problem__sub">Ardor, enrojecimiento y sensibilidad</div>
+                  </div>
+                </div>
+                <div class="ps-arrow">→</div>
+                <div class="ps-solution">
+                  <div class="ps-solution__icon">💧</div>
+                  <div>
+                    <div class="ps-solution__title">Piel sin irritación</div>
+                    <div class="ps-problem__sub">Calma e hidratación duradera</div>
+                  </div>
+                </div>
+              </div>
+              <div class="ps-card__detail">
+                <strong>¿Cómo lo logra LUMA?</strong> Nuestro cabezal frío protege la barrera cutánea y finalizamos cada sesión con activos botánicos calmantes que dejan tu piel fresca y sedosa.
+              </div>
+            </div>
+
+            <!-- 5. Piel de fresa -->
+            <div class="ps-card">
+              <div class="ps-card__row">
+                <div class="ps-problem">
+                  <div class="ps-problem__dot">05</div>
+                  <div>
+                    <div class="ps-problem__title">Piel de fresa (textura irregular)</div>
+                    <div class="ps-problem__sub">Puntitos oscuros y poros abiertos</div>
+                  </div>
+                </div>
+                <div class="ps-arrow">→</div>
+                <div class="ps-solution">
+                  <div class="ps-solution__icon">🌸</div>
+                  <div>
+                    <div class="ps-solution__title">Piel suave y lisa</div>
+                    <div class="ps-problem__sub">Efecto porcelana al tacto</div>
+                  </div>
+                </div>
+              </div>
+              <div class="ps-card__detail">
+                <strong>¿Cómo lo logra LUMA?</strong> Al eliminar el bulbo piloso oscuro que se transparenta bajo el poro, el folículo se cierra de forma natural, logrando piernas y brazos con textura de seda.
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Official LUMA Infographic & 3 Core Trust Pillars -->
+          <div class="solutions-visual-card">
+            <div class="solutions-visual-card__img-wrap">
+              <img
+                src="assets/img/brand-soluciones-piel.jpg"
+                alt="¿Cansada de esto? Tu solución en LUMA Depilación Láser"
+                class="solutions-visual-card__img"
+              />
+            </div>
+
+            <div class="trust-triad">
+              <div class="trust-triad__item">
+                <div>🛡️</div>
+                <div class="trust-triad__title">Seguro y Efectivo</div>
+              </div>
+              <div class="trust-triad__item">
+                <div>⏳</div>
+                <div class="trust-triad__title">Resultados Duraderos</div>
+              </div>
+              <div class="trust-triad__item">
+                <div>🪷</div>
+                <div class="trust-triad__title">Tu Bienestar, Prioridad</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION: PAQUETES Y SERVICIOS LUMA (ALL 15 OFFICIAL PACKAGES)
+         ====================================================================== -->
+    <section class="section" id="paquetes">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-header__eyebrow">✦ Catálogo Oficial de Tratamientos</div>
+          <h2 class="section-header__title">Paquetes de Apertura y <em>Promociones Especiales</em></h2>
+          <div class="spa-ornament" aria-hidden="true">
+            <span class="spa-ornament__line"></span>
+            <span class="spa-ornament__symbol">✦</span>
+            <span class="spa-ornament__line"></span>
+          </div>
+          <p class="section-header__desc">
+            Planes flexibles con <strong>sesiones de regalo incluidas</strong> y <strong>financiamiento directo sin tarjeta de crédito</strong>. Elige una categoría para descubrir tu paquete ideal:
+          </p>
+        </div>
+
+        <!-- Category Filter Tabs -->
+        <div class="packages-tabs" role="tablist">
+          <button type="button" class="pkg-tab active" data-category="apertura">
+            <span>🌿 Paquetes Apertura (1 al 4)</span>
+            <span class="pkg-tab__badge">+2 Regalo</span>
+          </button>
+          <button type="button" class="pkg-tab" data-category="mujer">
+            <span>🌸 Promos Para Ella</span>
+            <span class="pkg-tab__badge">Hasta 60% OFF</span>
+          </button>
+          <button type="button" class="pkg-tab" data-category="hombre">
+            <span>⚡ Láser Para Hombres</span>
+            <span class="pkg-tab__badge">40% OFF</span>
+          </button>
+          <button type="button" class="pkg-tab" data-category="duos">
+            <span>✨ Precios por 2 Zonas</span>
+            <span class="pkg-tab__badge">Desde $300</span>
+          </button>
+          <button type="button" class="pkg-tab" data-category="todos">
+            <span>Ver Todos (15)</span>
+          </button>
+        </div>
+
+        <!-- Dynamic Packages Grid rendered by app.js -->
+        <div class="packages-grid" id="packages-grid"></div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION: RITUALES DE SPA & SKIN CARE DERMO-BOTÁNICO
+         ====================================================================== -->
+    <section class="section section--alt" id="rituales-spa">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-header__eyebrow">✦ Experiencia Sensorial Integral</div>
+          <h2 class="section-header__title">Rituales de Spa &amp; <em>Skin Care</em> en Cada Visita</h2>
+          <div class="spa-ornament" aria-hidden="true">
+            <span class="spa-ornament__line"></span>
+            <span class="spa-ornament__symbol">✦</span>
+            <span class="spa-ornament__line"></span>
+          </div>
+          <p class="section-header__desc">
+            En <strong>LUMA</strong> transformamos la clínica estética tradicional en un refugio sensorial donde cada sesión cuida la barrera cutánea, relaja tus sentidos y potencia la luminosidad de tu piel.
+          </p>
+        </div>
+
+        <div class="rituals-grid">
+          <article class="ritual-card">
+            <div class="ritual-card__num">01</div>
+            <h3 class="ritual-card__title">Diagnóstico Dermo-Lumínico</h3>
+            <p class="ritual-card__desc">
+              Evaluamos el fototipo de tu piel, nivel de sensibilidad e hidratación para calibrar la energía láser exacta con máxima seguridad y confort.
+            </p>
+            <span class="ritual-card__tag">Incluido en tu 1ª Cita</span>
+          </article>
+
+          <article class="ritual-card">
+            <div class="ritual-card__num">02</div>
+            <h3 class="ritual-card__title">Protocolo Cryo-Calm &amp; Aloe Botánico</h3>
+            <p class="ritual-card__desc">
+              Aplicación con cabezal ultra-frío acompañado de gel conductor enriquecido con extractos calmantes que protegen e hidratan tu epidermis.
+            </p>
+            <span class="ritual-card__tag">Cero Dolor · Cero Irritación</span>
+          </article>
+
+          <article class="ritual-card">
+            <div class="ritual-card__num">03</div>
+            <h3 class="ritual-card__title">Dermo-Renovación &amp; Tono Uniforme</h3>
+            <p class="ritual-card__desc">
+              Estimulación de colágeno superficial y reducción progresiva de hiperpigmentación en axilas, bikini y piernas para un acabado sedoso.
+            </p>
+            <span class="ritual-card__tag">Efecto Piel de Porcelana</span>
+          </article>
+
+          <article class="ritual-card">
+            <div class="ritual-card__num">04</div>
+            <h3 class="ritual-card__title">Cabina Zen &amp; Aromaterapia Querétaro</h3>
+            <p class="ritual-card__desc">
+              Espacios cálidos, higiene clínica impecable, aromaterapia botánica suave y atención personalizada para que cada sesión sea tu momento de paz.
+            </p>
+            <span class="ritual-card__tag">Santuario LUMA</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION: COTIZADOR DE PAQUETES Y SIMULADOR DE FINANCIAMIENTO DIRECTO
+         ====================================================================== -->
+    <section class="section" id="financiamiento">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-header__eyebrow">✦ Sin Intermediarios · Sin Tarjeta de Crédito</div>
+          <h2 class="section-header__title">Armador de Paquetes y <em>Financiamiento Directo</em></h2>
+          <div class="spa-ornament" aria-hidden="true">
+            <span class="spa-ornament__line"></span>
+            <span class="spa-ornament__symbol">✦</span>
+            <span class="spa-ornament__line"></span>
+          </div>
+          <p class="section-header__desc">
+            En <strong>LUMA</strong> confiamos en ti: ofrecemos <strong>financiamiento directamente con nosotros, sin intermediarios ni tarjeta de crédito</strong>, además de aceptar todas las tarjetas Visa, Mastercard y American Express.
+          </p>
+        </div>
+
+        <div class="calculator-box">
+          <!-- Left Column: Interactive Customizer -->
+          <div>
+            <div class="calc-step-title">
+              <span class="calc-step-num">1</span>
+              <span>Selecciona las zonas que deseas tratar</span>
+            </div>
+
+            <div class="zones-selector" aria-label="Selector de zonas corporales">
+              <button type="button" class="zone-chip" data-zone="Axilas">Axilas</button>
+              <button type="button" class="zone-chip" data-zone="Bikini">Bikini</button>
+              <button type="button" class="zone-chip" data-zone="Piernas">Piernas</button>
+              <button type="button" class="zone-chip" data-zone="Bozo">Bozo / Bigote</button>
+              <button type="button" class="zone-chip" data-zone="Brazos">Brazos</button>
+              <button type="button" class="zone-chip" data-zone="Espalda">Espalda</button>
+              <button type="button" class="zone-chip" data-zone="Hombros">Hombros</button>
+              <button type="button" class="zone-chip" data-zone="Pecho">Pecho</button>
+              <button type="button" class="zone-chip" data-zone="Abdomen">Abdomen</button>
+              <button type="button" class="zone-chip" data-zone="Barba">Delineado de Barba</button>
+            </div>
+
+            <p id="zone-recommendation-text" class="calc-recommendation-banner">
+              💡 Toca tus zonas favoritas arriba o elige directamente cualquiera de nuestros 15 paquetes oficiales abajo:
+            </p>
+
+            <div class="calc-step-title">
+              <span class="calc-step-num">2</span>
+              <span>Paquete o Promoción Oficial Seleccionada</span>
+            </div>
+
+            <select id="calc-package-select" class="calc-select-input" aria-label="Seleccionar paquete oficial LUMA"></select>
+
+            <div class="calc-step-title">
+              <span class="calc-step-num">3</span>
+              <span>Elige tu Modalidad de Pago o Financiamiento Directo</span>
+            </div>
+
+            <div class="payment-plan-options">
+              <div class="plan-option active" data-months="1">
+                <div class="plan-option__title">Pago de Contado / TDC</div>
+                <div class="plan-option__sub">Efectivo, Transferencia o Tarjeta</div>
+              </div>
+              <div class="plan-option" data-months="3">
+                <div class="plan-option__title">3 Pagos Directos</div>
+                <div class="plan-option__sub">Sin tarjeta · Sin intermediarios</div>
+              </div>
+              <div class="plan-option" data-months="6">
+                <div class="plan-option__title">6 Pagos Directos</div>
+                <div class="plan-option__sub">Financiamiento directo en clínica</div>
+              </div>
+            </div>
+
+            <div class="calc-guarantee-box">
+              <img src="assets/img/brand-financiamiento.jpg" alt="Financiamiento directo LUMA" class="calc-guarantee-box__img" onclick="openFlyerModal('assets/img/brand-financiamiento.jpg', 'Financiamiento Directamente con Nosotros — Sin Intermediarios')" />
+              <div class="calc-guarantee-box__text">
+                <strong>Garantía de Accesibilidad LUMA:</strong> Sin revisión de buró de crédito ni trámites bancarios. También aceptamos tarjetas de crédito y débito <strong>Visa, Mastercard y American Express</strong>.
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Live Summary Card -->
+          <div class="calc-summary">
+            <span class="calc-summary__badge">Resumen de tu Plan LUMA</span>
+            <h3 class="calc-summary__pkg-name" id="summary-pkg-name">Paquete 1 · Dúo Esencial</h3>
+            <div class="calc-summary__sessions" id="summary-pkg-sessions">8 Sesiones + 2 Sesiones de Regalo</div>
+
+            <div class="calc-summary__breakdown">
+              <div class="calc-summary__row">
+                <span>Precio Regular:</span>
+                <span id="summary-old-price" style="text-decoration: line-through; opacity: 0.7;">$4,000</span>
+              </div>
+              <div class="calc-summary__row">
+                <span>Ahorro por Promoción:</span>
+                <span id="summary-savings" style="color: #9ae6b4; font-weight: 700;">-$500</span>
+              </div>
+              <div class="calc-summary__row">
+                <span>Inversión Total Paquete:</span>
+                <span id="summary-total-price" style="font-weight: 700;">$3,500</span>
+              </div>
+              <div class="calc-summary__row calc-summary__row--highlight">
+                <span id="summary-installment-label">Pago Único:</span>
+                <span id="summary-installment-val">$3,500</span>
+              </div>
+            </div>
+
+            <a href="#agendar" class="btn btn--cta-glow" style="width: 100%; justify-content: center;">
+              <span class="btn__sparkle">✦</span>
+              <span>Agendar Cita con Este Paquete</span>
+            </a>
+
+            <div class="calc-cards-accepted">
+              <span>Aceptamos TDC y Débito:</span>
+              <div class="card-badges">
+                <span class="card-badge">VISA</span>
+                <span class="card-badge">Mastercard</span>
+                <span class="card-badge">AMEX</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION: GALERÍA OFICIAL DE CAMPAÑAS Y PAQUETES LUMA
+         ====================================================================== -->
+    <section class="section section--alt" id="galeria">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-header__eyebrow">✦ Identidad Visual &amp; Promociones</div>
+          <h2 class="section-header__title">Catálogo Visual <em>LUMA Querétaro</em></h2>
+          <div class="spa-ornament" aria-hidden="true">
+            <span class="spa-ornament__line"></span>
+            <span class="spa-ornament__symbol">✦</span>
+            <span class="spa-ornament__line"></span>
+          </div>
+          <p class="section-header__desc">
+            Haz clic en cualquiera de nuestras piezas oficiales para visualizar en pantalla completa los detalles de cada promoción y paquete.
+          </p>
+        </div>
+
+        <div class="gallery-grid">
+          <div class="gallery-item" onclick="openFlyerModal('assets/img/paquete-1.jpg', 'Paquete 1: 2 Zonas · 8 Sesiones + 2 de Regalo — $3,500')">
+            <img src="assets/img/paquete-1.jpg" alt="Paquete 1 LUMA" loading="lazy" />
+            <div class="gallery-item__overlay">
+              <div class="gallery-item__sub">Apertura · 2 Zonas</div>
+              <div class="gallery-item__title">Paquete 1 — $3,500</div>
+            </div>
+          </div>
+
+          <div class="gallery-item" onclick="openFlyerModal('assets/img/paquete-2.jpg', 'Paquete 2: 3 Zonas · 8 Sesiones + 2 de Regalo — $5,500')">
+            <img src="assets/img/paquete-2.jpg" alt="Paquete 2 LUMA" loading="lazy" />
+            <div class="gallery-item__overlay">
+              <div class="gallery-item__sub">Apertura · 3 Zonas</div>
+              <div class="gallery-item__title">Paquete 2 — $5,500</div>
+            </div>
+          </div>
+
+          <div class="gallery-item" onclick="openFlyerModal('assets/img/paquete-3.jpg', 'Paquete 3: 5 Zonas · 8 Sesiones + 2 de Regalo — $6,500')">
+            <img src="assets/img/paquete-3.jpg" alt="Paquete 3 LUMA" loading="lazy" />
+            <div class="gallery-item__overlay">
+              <div class="gallery-item__sub">Apertura · 5 Zonas</div>
+              <div class="gallery-item__title">Paquete 3 — $6,500</div>
+            </div>
+          </div>
+
+          <div class="gallery-item" onclick="openFlyerModal('assets/img/paquete-4.jpg', 'Paquete 4: Cuerpo Completo · 8 Sesiones + 2 de Regalo — $9,599')">
+            <img src="assets/img/paquete-4.jpg" alt="Paquete 4 LUMA" loading="lazy" />
+            <div class="gallery-item__overlay">
+              <div class="gallery-item__sub">Apertura · Cuerpo Completo</div>
+              <div class="gallery-item__title">Paquete 4 — $9,599</div>
+            </div>
+          </div>
+
+          <div class="gallery-item" onclick="openFlyerModal('assets/img/promo-dos-zonas.jpg', 'Precios por Dos Zonas: Combina 2 zonas y obtén un precio especial')">
+            <img src="assets/img/promo-dos-zonas.jpg" alt="Precios por dos zonas LUMA" loading="lazy" />
+            <div class="gallery-item__overlay">
+              <div class="gallery-item__sub">Combos Dúo Especiales</div>
+              <div class="gallery-item__title">Precios por 2 Zonas</div>
+            </div>
+          </div>
+
+          <div class="gallery-item" onclick="openFlyerModal('assets/img/promo-mujer-3zonas.jpg', 'Axilas + Bikini + Piernas + Línea Interglútea de Regalo — $4,500')">
+            <img src="assets/img/promo-mujer-3zonas.jpg" alt="Promo Mujer 3 Zonas LUMA" loading="lazy" />
+            <div class="gallery-item__overlay">
+              <div class="gallery-item__sub">50% OFF + Zona Gratis</div>
+              <div class="gallery-item__title">Axilas + Bikini + Piernas</div>
+            </div>
+          </div>
+
+          <div class="gallery-item" onclick="openFlyerModal('assets/img/promo-hombre-pecho-abdomen.jpg', 'Hombres: Pecho + Abdomen + Delineado de Barba — $4,000')">
+            <img src="assets/img/promo-hombre-pecho-abdomen.jpg" alt="Promo Hombre LUMA" loading="lazy" />
+            <div class="gallery-item__overlay">
+              <div class="gallery-item__sub">40% OFF · Hombres</div>
+              <div class="gallery-item__title">Pecho + Abdomen + Barba</div>
+            </div>
+          </div>
+
+          <div class="gallery-item" onclick="openFlyerModal('assets/img/brand-financiamiento.jpg', 'Financiamiento Directamente con Nosotros — Sin Intermediarios')">
+            <img src="assets/img/brand-financiamiento.jpg" alt="Financiamiento Directo LUMA" loading="lazy" />
+            <div class="gallery-item__overlay">
+              <div class="gallery-item__sub">Facilidades de Pago</div>
+              <div class="gallery-item__title">Financiamiento Directo</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION: FAQ & AGENDAR CITA EN QUERÉTARO (CENTERED HEADERS)
+         ====================================================================== -->
+    <section class="section" id="agendar">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-header__eyebrow">✦ Atención Personalizada en Querétaro</div>
+          <h2 class="section-header__title">Resolvemos tus Dudas y <em>Agendamos tu Cita</em></h2>
+          <div class="spa-ornament" aria-hidden="true">
+            <span class="spa-ornament__line"></span>
+            <span class="spa-ornament__symbol">✦</span>
+            <span class="spa-ornament__line"></span>
+          </div>
+          <p class="section-header__desc">
+            Conoce todo sobre nuestra tecnología láser indolora y reserva tu valoración personalizada con beneficios de apertura.
+          </p>
+        </div>
+
+        <div class="faq-contact-grid">
+          <!-- Left: Frequently Asked Questions -->
+          <div>
+            <div class="sub-header-centered">
+              <span class="section-header__eyebrow">✦ Preguntas Frecuentes</span>
+              <h3 class="sub-header-centered__title">Todo sobre tu Experiencia LUMA</h3>
+            </div>
+
+            <div class="faq-list">
+              <div class="faq-item open">
+                <button type="button" class="faq-question">
+                  <span>¿Cómo funciona el financiamiento directo sin tarjeta de crédito?</span>
+                  <span class="faq-icon">＋</span>
+                </button>
+                <div class="faq-answer">
+                  En <strong>LUMA</strong> otorgamos crédito directamente con nosotros, sin bancos ni intermediarios. Congelas el precio promocional de tu paquete hoy mismo y realizas tus pagos parciales directamente en clínica conforme avanzas en tu tratamiento. También aceptamos tarjetas Visa, Mastercard y American Express.
+                </div>
+              </div>
+
+              <div class="faq-item">
+                <button type="button" class="faq-question">
+                  <span>¿Las sesiones de depilación láser causan dolor o irritación?</span>
+                  <span class="faq-icon">＋</span>
+                </button>
+                <div class="faq-answer">
+                  Nuestra tecnología cuenta con sistema de enfriamiento por contacto que protege la epidermis en todo momento, haciendo que la sesión sea sumamente cómoda, relajante y segura incluso en zonas sensibles como axilas, bozo o bikini.
+                </div>
+              </div>
+
+              <div class="faq-item">
+                <button type="button" class="faq-question">
+                  <span>¿Desde qué sesión notaré cambios en la textura y tono de mi piel?</span>
+                  <span class="faq-icon">＋</span>
+                </button>
+                <div class="faq-answer">
+                  Desde la primera y segunda sesión notarás que el vello crece más lento y fino, disminuyendo drásticamente la foliculitis, los vellos enterrados y la "piel de fresa". Con el paquete completo de 10 a 12 sesiones lograrás una piel suave, uniforme y libre de irritación.
+                </div>
+              </div>
+
+              <div class="faq-item">
+                <button type="button" class="faq-question">
+                  <span>¿Dónde se encuentran ubicados?</span>
+                  <span class="faq-icon">＋</span>
+                </button>
+                <div class="faq-answer">
+                  Nos encontramos en <strong>Querétaro, Qro.</strong> Al agendar tu cita o valoración te enviamos la ubicación exacta de nuestra clínica spa y las indicaciones previas para tu primera sesión. Síguenos en Instagram como <strong>@luma_skin</strong>.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Interactive Booking Card -->
+          <div class="booking-card">
+            <div class="sub-header-centered">
+              <span class="section-header__eyebrow">📍 Clínica LUMA · Querétaro</span>
+              <h3 class="sub-header-centered__title">Agenda tu Valoración o Aparta tu Paquete</h3>
+              <p class="sub-header-centered__desc">
+                Déjanos tus datos para congelar tu promoción con sesiones de regalo y financiamiento directo.
+              </p>
+            </div>
+
+            <form id="luma-booking-form">
+              <div class="form-group">
+                <label class="form-label" for="booking-name">Nombre Completo</label>
+                <input type="text" id="booking-name" class="form-input" placeholder="Ej. Valeria Mendoza" required />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="booking-phone">WhatsApp / Teléfono</label>
+                <input type="tel" id="booking-phone" class="form-input" placeholder="Ej. 442 000 0000" required />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="booking-package-input">Paquete o Servicio de Interés</label>
+                <input type="text" id="booking-package-input" class="form-input" value="Paquete 1 · Dúo Esencial ($3,500)" />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="booking-payment">Modalidad Preferida</label>
+                <select id="booking-payment" class="form-input">
+                  <option value="Financiamiento Directo LUMA (Sin Tarjeta)">Financiamiento Directo LUMA (Sin Tarjeta de Crédito)</option>
+                  <option value="Tarjeta de Crédito / Débito (Visa, MC, Amex)">Tarjeta de Crédito / Débito (Visa, Mastercard, Amex)</option>
+                  <option value="Pago de Contado / Transferencia">Pago de Contado / Transferencia</option>
+                </select>
+              </div>
+
+              <button type="submit" class="btn btn--cta-glow btn--lg" style="width: 100%; margin-top: 12px;">
+                <span class="btn__sparkle">✦</span>
+                <span>Agendar Cita en LUMA</span>
+              </button>
+
+              <div id="booking-feedback" style="display: none; margin-top: 16px; padding: 14px; border-radius: 12px; background: var(--luma-sage-mist); color: var(--text-primary); font-size: 0.9rem; text-align: center;"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         FOOTER (LOGO CENTRADO, ESLOGAN EN UN SOLO RENGLÓN Y TEXTO EN OTRO)
+         ====================================================================== -->
+    <footer class="footer">
+      <div class="container footer__centered">
+        <img src="assets/img/luma-logo-full-cream.png" alt="LUMA Skin and Laser Logo" class="footer__logo-centered" />
+
+        <div class="spa-ornament spa-ornament--footer" aria-hidden="true">
+          <span class="spa-ornament__line"></span>
+          <span class="spa-ornament__symbol">✦</span>
+          <span class="spa-ornament__line"></span>
+        </div>
+
+        <!-- Eslogan principal en un solo renglón, llamativo y elegante -->
+        <p class="footer__slogan">
+          <span class="footer__slogan-star">✦</span>
+          <span>Tu piel, nuestra prioridad.</span>
+          <span class="footer__slogan-star">✦</span>
+        </p>
+
+        <!-- Texto descriptivo en otro renglón independiente -->
+        <p class="footer__description">
+          Tecnología láser de vanguardia y cuidado dermo-cosmético en un ambiente de spa botánico en Querétaro.
+        </p>
+
+        <div class="footer__contact-pill">
+          <span>📍 Querétaro, Qro.</span>
+          <span class="footer__dot">·</span>
+          <a href="https://instagram.com/luma_skin" target="_blank" rel="noopener">📸 @luma_skin</a>
+        </div>
+
+        <div class="footer__bottom-centered">
+          <span>© 2026 LUMA Skin and Laser · Querétaro. Todos los derechos reservados.</span>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- ========================================================================
+       LIGHTBOX MODAL FOR OFFICIAL LUMA FLYERS
+       ======================================================================== -->
+  <div class="modal-backdrop" id="flyer-modal" role="dialog" aria-modal="true" aria-label="Visor de Promoción Oficial LUMA">
+    <div class="modal-content">
+      <button type="button" class="modal-close" onclick="closeFlyerModal()" aria-label="Cerrar visor">✕</button>
+      <img src="" alt="Promoción Oficial LUMA" class="modal-img" id="flyer-modal-img" />
+      <div class="modal-caption" id="flyer-modal-caption"></div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="assets/js/spa-background.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
